@@ -1,0 +1,24 @@
+{
+  "name": "watermark-lab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Client-side, visually-lossless video watermarker — burns timed promo overlays into MP4 entirely in the browser via WebCodecs. No upload, native resolution/fps, zero dropped frames.",
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "serve": "npx --yes serve ."
+  },
+  "keywords": [
+    "webcodecs",
+    "watermark",
+    "video",
+    "transcoder",
+    "client-side",
+    "browser",
+    "mp4",
+    "h264",
+    "offscreencanvas",
+    "lossless"
+  ],
+  "license": "MIT"
+}

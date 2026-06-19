@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Watermark Lab — client-side, zamanlı reklam</title>
+  <style>
+    :root { color-scheme: dark; }
+    body { font: 15px/1.5 system-ui, sans-serif; background:#0b0d12; color:#e7e9ee; margin:0; padding:24px; }
+    h1 { font-size:20px; margin:0 0 4px; }
+    .sub { color:#9aa3b2; margin:0 0 20px; max-width:760px; }
+    .card { background:#141821; border:1px solid #232a38; border-radius:12px; padding:16px 18px; margin-bottom:16px; max-width:960px; }
+    label { display:block; font-size:12px; color:#9aa3b2; margin-bottom:4px; }
+    input, select, button { font:inherit; }
+    input[type=text], input[type=url], select {
+      width:100%; box-sizing:border-box; background:#0b0d12; border:1px solid #2a3142;
+      color:#e7e9ee; border-radius:8px; padding:9px 11px; margin-bottom:12px; }
+    .row { display:flex; gap:14px; flex-wrap:wrap; }
+    .row > div { flex:1; min-width:200px; }
+    button#run { background:#3b82f6; color:#fff; border:0; border-radius:8px; padding:11px 22px; cursor:pointer; font-weight:600; }
+    button#run:disabled { opacity:.5; cursor:default; }
+    .bar-wrap { height:8px; background:#0b0d12; border-radius:6px; overflow:hidden; margin:14px 0 8px; border:1px solid #2a3142; }
+    #bar { height:100%; width:0; background:linear-gradient(90deg,#3b82f6,#22d3ee); transition:width .2s; }
+    .status { font-size:13px; color:#9aa3b2; }
+    .status.ok { color:#34d399; } .status.bad { color:#f87171; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px 18px; }
+    .grid > div { display:flex; flex-direction:column; padding:8px 0; border-bottom:1px solid #1c2230; }
+    .grid span { font-size:11px; color:#7e8799; } .grid b { font-size:15px; }
+    .ok { color:#34d399; } .bad { color:#f87171; }
+    .verdict { font-weight:600; margin:12px 0 0; }
+    video { width:100%; background:#000; border-radius:8px; }
+    .videos { display:flex; gap:16px; flex-wrap:wrap; }
+    .videos > div { flex:1; min-width:280px; }
+    code { background:#0b0d12; padding:2px 5px; border-radius:4px; }
+  </style>
+</head>
+<body>
+  <h1>Watermark Lab</h1>
+  <p class="sub">
+    Client-side, <b>görsel olarak kayıpsız</b> zamanlı reklam transcoder. Native çözünürlük + native fps,
+    kaynak ≥ bitrate, donanım encode/decode, çıktı doğrudan diske stream. Amaç: 0 kare düşüşü,
+    kalite kaybı yok, düşük RAM/ısı. Orta bölümde 10 saniyelik tanıtım ve final çağrısı burada kanıtlanır.
+  </p>
+
+  <div class="card">
+    <div class="row">
+      <div>
+        <label>Yerel dosya (.mp4, H.264/AAC)</label>
+        <input type="file" id="file" accept="video/mp4,video/*" />
+      </div>
+      <div>
+        <label>...veya URL (CORS açık olmalı)</label>
+        <input type="url" id="url" placeholder="https://.../video.mp4" />
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label>Marka metni</label>
+        <input type="text" id="wm" value="DRAMALAR.COM" />
+      </div>
+      <div>
+        <label>Kalite modu</label>
+        <select id="quality">
+          <option value="bitrate">VBR ≥ kaynak bitrate (en uyumlu)</option>
+          <option value="quantizer">Sabit kalite / quantizer (varsa)</option>
+        </select>
+      </div>
+    </div>
+    <button id="run">Watermark uygula + indir</button>
+    <div class="bar-wrap"><div id="bar"></div></div>
+    <div id="status" class="status"></div>
+  </div>
+
+  <div class="card"><div id="metrics"></div></div>
+
+  <div class="card" id="inputWrap" hidden>
+    <label>Karşılaştırma</label>
+    <div class="videos">
+      <div><b>Orijinal</b><video id="inVideo" controls muted playsinline></video></div>
+      <div id="outputWrap" hidden><b>Watermark'lı çıktı</b><video id="outVideo" controls muted playsinline></video>
+        <p id="outInfo" class="status"></p></div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

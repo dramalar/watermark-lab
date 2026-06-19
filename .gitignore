@@ -1,0 +1,12 @@
+# dependencies (none are committed — CDN ES modules only)
+node_modules/
+.pnpm-store/
+
+# os / editor
+.DS_Store
+*.log
+
+# scratch / generated test output
+*.mp4
+watermarked.mp4
+_*.html
